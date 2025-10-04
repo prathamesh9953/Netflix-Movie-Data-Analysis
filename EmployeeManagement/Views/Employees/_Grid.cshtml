@@ -1,0 +1,33 @@
+@model IEnumerable<EmployeeManagement.Models.Employee>
+<table class="table table-striped align-middle">
+  <thead>
+    <tr>
+      <th>Employee Name</th>
+      <th>Age</th>
+      <th>Department</th>
+      <th>Role</th>
+      <th>Salary</th>
+      <th>Active</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+  @foreach (var e in Model) {
+    <tr>
+      <td>@e.Name</td>
+      <td>@e.Age</td>
+      <td>@e.Department?.Name</td>
+      <td>@e.Role</td>
+      <td>@(e.Salary?.ToString() ?? "-")</td>
+      <td>@(e.IsActive ? "Yes" : "No")</td>
+      <td class="text-nowrap">
+        <button class="btn btn-sm btn-outline-primary" onclick="fetch('@Url.Action("Get","Employees", new { id = e.Id })').then(r=>r.json()).then(populateForm)">Edit</button>
+        <form method="post" asp-controller="Employees" asp-action="Delete" asp-antiforgery="true" class="d-inline" onsubmit="return confirm('Mark inactive?');">
+          <input type="hidden" name="id" value="@e.Id" />
+          <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+  }
+  </tbody>
+</table>
